@@ -1,0 +1,128 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+:root {
+  --background: #f5f6f3;
+  --foreground: #14191c;
+  --card: #ffffff;
+  --card-foreground: #14191c;
+  --primary: #0d5a4a;
+  --primary-foreground: #f5f6f3;
+  --muted: #e9ece7;
+  --muted-foreground: #56616a;
+  --border: #d9ddd7;
+  --ring: #0d5a4a;
+  --radius: 0.375rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --radius-md: var(--radius);
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-padding-top: 5rem;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+.doc-prose {
+  --tw-prose-body: var(--foreground);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-links: var(--primary);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-counters: var(--muted-foreground);
+  --tw-prose-bullets: var(--muted-foreground);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--foreground);
+  --tw-prose-quote-borders: var(--primary);
+  --tw-prose-captions: var(--muted-foreground);
+  --tw-prose-code: var(--foreground);
+  --tw-prose-pre-code: var(--foreground);
+  --tw-prose-pre-bg: var(--muted);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+}
+
+.doc-prose a {
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.doc-prose a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.doc-prose h2,
+.doc-prose h3 {
+  letter-spacing: -0.01em;
+}
+
+.doc-prose :where(code):not(:where(pre *)) {
+  background: var(--muted);
+  border-radius: 0.25rem;
+  padding: 0.125rem 0.375rem;
+  font-weight: 500;
+}
+
+.doc-prose :where(code):not(:where(pre *))::before,
+.doc-prose :where(code):not(:where(pre *))::after {
+  content: none;
+}
+
+.doc-prose pre {
+  border: 1px solid var(--border);
+}
+
+.doc-prose img {
+  display: block;
+  margin-inline: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  padding: 0.25rem;
+  max-width: 100%;
+  height: auto;
+}
+
+.doc-prose img + em {
+  display: block;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.doc-prose .table-scroll {
+  overflow-x: auto;
+  margin-block: 1.5em;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.doc-prose .table-scroll table {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.doc-prose .table-scroll th,
+.doc-prose .table-scroll td {
+  padding: 0.5rem 0.75rem;
+}
+
+.doc-prose .table-scroll thead {
+  background: var(--muted);
+}
